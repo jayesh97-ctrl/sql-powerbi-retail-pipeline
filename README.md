@@ -82,4 +82,4 @@ This produces `data/retail.db`. Export each star-schema table to CSV for Power B
 
 ## Author
 
-Jayesh Patil — [LinkedIn](https://www.linkedin.com/in/jayeshdeepak-patil) · [email](mailto:jayesh41297@gmail.com)
+Jayesh Patil — [LinkedIn](https://www.linkedin.com/in/jayesh-deepak-patil) · [email](mailto:jayesh41297@gmail.com)
