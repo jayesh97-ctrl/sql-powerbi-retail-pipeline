@@ -79,7 +79,7 @@ This produces `data/retail.db`. Export each star-schema table to CSV for Power B
 ## Data source
 
 [UCI Machine Learning Repository — Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail): real transaction data from a UK-based online retailer selling mainly unique all-occasion gifts, December 2010 – December 2011 (541,909 rows). The raw file is not stored in this repo. Download it (a CSV copy is at https://raw.githubusercontent.com/databricks/Spark-The-Definitive-Guide/master/data/retail-data/all/online-retail-dataset.csv) and save it as `raw/online-retail-dataset.csv` before running `scripts/load_raw.py`.
-
+Citation: Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33 (licensed CC BY 4.0).
 ## Author
 
 Jayesh Patil — [LinkedIn](https://www.linkedin.com/in/jayesh-deepak-patil) · [email](mailto:jayesh41297@gmail.com)
