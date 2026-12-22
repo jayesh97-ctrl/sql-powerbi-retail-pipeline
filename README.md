@@ -1,8 +1,38 @@
 # SQL & Power BI Reporting Pipeline — UK Online Retailer
 
+![SQL](https://img.shields.io/badge/SQL-SQLite-336791)
+![Power BI](https://img.shields.io/badge/Power%20BI-DAX-F2C811)
+![Data Modelling](https://img.shields.io/badge/Data-Modelling%20%7C%20Star%20Schema-2E7D32)
+![Dataset](https://img.shields.io/badge/Dataset-UCI%20Online%20Retail-orange)
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+
 An end-to-end data pipeline that takes a real, messy transaction-level dataset from a UK online retailer and turns it into a validated star schema ready for Power BI reporting — covering data quality investigation, SQL-based cleaning, dimensional modelling, and DAX measures.
 
 **Why this project:** built to demonstrate the exact combination a Data Analyst / BI role actually needs day to day — extracting and validating data from a messy source, designing a reporting-friendly data model, and writing the DAX that makes a dashboard trustworthy rather than just colourful.
+
+## Headline Results
+
+| Metric | Result |
+|---|---|
+| Raw transaction rows | 541,909 (Dec 2010 – Dec 2011) |
+| Cleaned staging rows | **536,641** (5,268 duplicates removed, nothing silently dropped) |
+| Star schema | 1 fact table + 4 dimensions (date, product, customer, country) |
+| Referential integrity | **Zero** orphaned foreign keys across all four dimension joins |
+| Row-count reconciliation | fact_sales **536,641 = 536,641** staging rows |
+| Missing CustomerID | 135,080 rows (~25%) kept and flagged as guest orders, not deleted |
+
+## Contents
+
+- [Headline Results](#headline-results)
+- [Dashboard Preview](#dashboard-preview)
+- [The Pipeline](#the-pipeline)
+- [What's in This Repo](#whats-in-this-repo)
+- [Key Data Quality Findings](#key-data-quality-findings)
+- [Validation Results](#validation-results)
+- [Skills Demonstrated](#skills-demonstrated)
+- [Reproducing This Locally](#reproducing-this-locally)
+- [Data Source](#data-source)
+- [Author](#author)
 
 ## Dashboard preview
 
@@ -13,6 +43,16 @@ An end-to-end data pipeline that takes a real, messy transaction-level dataset f
 The Power BI report is in `powerbi/retail_dashboard.pbix`. Open it with Power BI Desktop.
 
 ## The pipeline
+
+```mermaid
+flowchart LR
+    A[Raw CSV<br/>541,909 rows] --> B[Load + Normalise<br/>scripts/load_raw.py]
+    B --> C[Data Quality Checks<br/>sql/01]
+    C --> D[Staging Clean<br/>536,641 rows]
+    D --> E[Star Schema<br/>fact + 4 dimensions]
+    E --> F[Validation<br/>zero orphan keys]
+    F --> G[Power BI<br/>DAX measures]
+```
 
 ```
 raw CSV (541,909 rows, 2010–2011)
@@ -64,6 +104,10 @@ Full detail and reasoning: [`docs/data_quality_checklist.md`](docs/data_quality_
 - **Zero** orphaned foreign keys across all four dimension joins.
 - Total valid-sale revenue: **£10,258,969.74**, ~85% from the United Kingdom — the expected result for a UK-based retailer, used here as the final sanity check.
 
+## Skills Demonstrated
+
+SQL data cleaning and validation, data quality profiling, dimensional modelling (star schema), referential-integrity checking, Power BI report design, DAX measure writing, data dictionary and setup documentation, reproducible pipeline design.
+
 ## Reproducing this locally
 
 ```bash
@@ -80,6 +124,7 @@ This produces `data/retail.db`. Export each star-schema table to CSV for Power B
 
 [UCI Machine Learning Repository — Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail): real transaction data from a UK-based online retailer selling mainly unique all-occasion gifts, December 2010 – December 2011 (541,909 rows). The raw file is not stored in this repo. Download it (a CSV copy is at https://raw.githubusercontent.com/databricks/Spark-The-Definitive-Guide/master/data/retail-data/all/online-retail-dataset.csv) and save it as `raw/online-retail-dataset.csv` before running `scripts/load_raw.py`.
 Citation: Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33 (licensed CC BY 4.0).
+
 ## Author
 
 Jayesh Patil — [LinkedIn](https://www.linkedin.com/in/jayesh-deepak-patil) · [email](mailto:jayesh41297@gmail.com)
